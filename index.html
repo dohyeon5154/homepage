@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포토무비 - 사진으로 영상 만들기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">🎬 포토무비</h1>
+    <p class="subtitle">내 사진을 올리면 멋진 영상으로 만들어 드려요</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. 사진 업로드</h2>
+
+      <label id="dropZone" class="drop-zone" for="fileInput">
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        <div class="drop-icon">📷</div>
+        <p class="drop-title">여기로 사진을 끌어다 놓거나 <strong>클릭해서 선택</strong>하세요</p>
+        <p class="drop-hint">JPG, PNG, GIF, WEBP · 파일당 최대 10MB · 최대 20장</p>
+      </label>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <div class="list-header">
+        <span id="countLabel">선택한 사진 0장</span>
+        <button type="button" id="clearBtn" class="btn btn-text" disabled>전체 삭제</button>
+      </div>
+
+      <ul id="previewList" class="preview-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>2. 영상 만들기</h2>
+      <p class="desc">사진을 1장 이상 올린 뒤 버튼을 눌러주세요.</p>
+      <button type="button" id="uploadBtn" class="btn btn-primary" disabled>영상 만들기</button>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressText" class="progress-text">0%</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 포토무비</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
